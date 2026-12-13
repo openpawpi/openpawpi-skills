@@ -4,6 +4,7 @@
   "skills": [
     {
       "id": "geoguessr_area_code",
+      "type": "skill",
       "name": "GeoGuessr US Area Code Challenge",
       "version": "1.1.0",
       "description": "Interactive US area code guessing game across all 346 active US codes (easy/medium/hard tiers, hints, streaks & moonwalk celebrations).",
@@ -18,6 +19,7 @@
     },
     {
       "id": "weather_lookup",
+      "type": "skill",
       "name": "Live Weather Assistant",
       "version": "1.0.0",
       "description": "Free live weather & today's high/low forecast for any city worldwide via Open-Meteo (zero API key required).",
@@ -29,6 +31,22 @@
       "path": "workspace/skills/weather_lookup",
       "permissions": ["voice", "network"],
       "tags": ["weather", "utility", "daily"]
+    },
+    {
+      "id": "rl_stable_trot",
+      "type": "motion_policy",
+      "robot_model": "puppypi_8dof",
+      "name": "RL Stable Trot (Sim-to-Real Motion Pack #1)",
+      "version": "1.0.0",
+      "description": "PPO-trained 8-DOF forward trot policy with pure-NumPy Pi 5 inference, servo clamping, MuJoCo preview GIF, and benchmarked training card.",
+      "author": "OpenPawPi Community",
+      "official": true,
+      "featured": true,
+      "bundled_in_core": false,
+      "repo": "https://github.com/kevin8864/openpawpi-skills",
+      "path": "packs/rl_stable_trot",
+      "permissions": ["motion"],
+      "tags": ["sim2real", "rl", "motion_policy", "locomotion"]
     }
   ]
 }

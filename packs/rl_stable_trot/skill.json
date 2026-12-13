@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "rl_stable_trot",
+  "name": "RL Stable Trot (Sim-to-Real Motion Pack #1)",
+  "version": "1.0.0",
+  "description": "PPO-trained 8-DOF forward trot policy for PuppyPi with pure-NumPy Pi 5 inference, servo clamping, and SafetyGuard abort.",
+  "author": "OpenPawPi Community",
+  "permissions": ["motion"],
+  "tags": ["sim2real", "rl", "motion_policy", "locomotion", "template"],
+  "entrypoints": {
+    "prompt": "SKILL.md",
+    "plugin": "plugin.py"
+  },
+  "min_openpawpi_version": "0.2.0"
+}
