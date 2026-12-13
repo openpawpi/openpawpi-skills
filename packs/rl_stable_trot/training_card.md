@@ -2,15 +2,15 @@
 
 ## Overview
 - **Task**: `trot` locomotion for 8-DOF PuppyPi (`puppypi_8dof`)
-- **Algorithm**: Proximal Policy Optimization (PPO, 2x48 Tanh MLP, `75286` bytes exported JSON)
+- **Algorithm**: Proximal Policy Optimization (PPO, 2x48 Tanh MLP, `75282` bytes exported JSON)
 - **Control Rate**: `25 Hz` (pure-Python/NumPy inference, `< 1 ms/step` on Raspberry Pi 5 CPU — **no PyTorch or GPU needed on the robot**)
 
 ## Reference Benchmark
 - **Training Machine**: `Darwin arm64 (11 CPU threads)`
-- **Timesteps**: `80,896`
-- **Wall-Clock Time**: `31.3s`
+- **Timesteps**: `157,696`
+- **Wall-Clock Time**: `57.6s`
 - **Before Training**: reward `95.2`, distance `0.001 m`, peak height `0.141 m`, survived `160` steps
-- **After Training**: reward `114.03`, distance `0.239 m`, peak height `0.142 m`, survived `160` steps
+- **After Training**: reward `179.95`, distance `1.609 m`, peak height `0.16 m`, survived `160` steps
 
 ## Hardware Requirements
 | Mode | Minimum Hardware | Recommended Hardware | Typical Time |
