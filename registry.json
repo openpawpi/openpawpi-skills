@@ -94,6 +94,30 @@
         "sprint",
         "jump"
       ]
+    },
+    {
+      "id": "rl_push_recovery",
+      "type": "motion_policy",
+      "robot_model": "puppypi_8dof",
+      "name": "RL Push-Recovery Balance (Sim-to-Real Motion Pack #3)",
+      "version": "1.0.0",
+      "description": "Domain-randomized PPO balance & push-recovery policy for 8-DOF PuppyPi (trained in 31.3s on Apple M3 Pro).",
+      "author": "OpenPawPi Community",
+      "official": true,
+      "featured": true,
+      "bundled_in_core": false,
+      "repo": "https://github.com/kevin8864/openpawpi-skills",
+      "path": "packs/rl_push_recovery",
+      "permissions": [
+        "motion"
+      ],
+      "tags": [
+        "sim2real",
+        "rl",
+        "motion_policy",
+        "balance",
+        "push_recovery"
+      ]
     }
   ]
 }

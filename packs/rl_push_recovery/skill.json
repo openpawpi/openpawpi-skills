@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "rl_push_recovery",
+  "name": "RL Push-Recovery Balance (Sim-to-Real Motion Pack #3)",
+  "version": "1.0.0",
+  "description": "Domain-randomized PPO balance & push-recovery policy for 8-DOF PuppyPi (trained in 31.3s on Apple M3 Pro).",
+  "author": "OpenPawPi Community",
+  "permissions": ["motion"],
+  "tags": ["sim2real", "rl", "motion_policy", "balance", "push_recovery"],
+  "entrypoints": {
+    "prompt": "SKILL.md",
+    "plugin": "plugin.py"
+  },
+  "min_openpawpi_version": "0.2.0"
+}
