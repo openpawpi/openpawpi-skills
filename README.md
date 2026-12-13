@@ -1,35 +1,66 @@
-# 🧩 OpenPawPi Skills Registry
+# 🧩 OpenPawPi Skills & Motion Policy Registry
 
-Official community skill index & starter template for **[OpenPawPi](https://github.com/kevin8864/openpawpi)** — the open-source AI robot dog framework for Raspberry Pi 5.
+Official community **Skills** and **Sim-to-Real RL Motion Policy Packs** registry for **[OpenPawPi](https://github.com/kevin8864/openpawpi)** — the open-source AI robot dog framework for Raspberry Pi 5.
 
-[中文说明](README_zh.md)
+[中文说明](README_zh.md) | [OpenPawPi Core](https://github.com/kevin8864/openpawpi) | [Interactive Docs](https://kevin8864.github.io/openpawpi/)
 
-## 🚀 Install Any Community Skill
+---
+
+## 📦 Featured Official Skills & Motion Packs
+
+| ID | Type | Description | Permissions |
+|---|---|---|---|
+| `geoguessr_area_code` | Skill | All 346 active US area codes with Easy/Medium/Hard tiers & streaks | `voice`, `motion`, `memory` |
+| `weather_lookup` | Skill | Free live global weather & daily forecast via Open-Meteo (zero key) | `voice`, `network` |
+| [`rl_stable_trot`](packs/rl_stable_trot/) | **Motion Policy** | PPO-trained 8-DOF forward trot (< 75 KB pure-NumPy Pi 5 inference + safety clamps) | `motion` |
+
+### 🎬 Official Motion Policy Pack #1 Preview (`rl_stable_trot`)
+
+![RL Stable Trot MuJoCo Preview](packs/rl_stable_trot/preview.gif)
+
+Read the full benchmark and safety limits in [`packs/rl_stable_trot/training_card.md`](packs/rl_stable_trot/training_card.md).
+
+---
+
+## 🚀 Install Any Community Skill or Motion Pack
 
 ```bash
-python3 -m skills_loader install https://github.com/<author>/<skill-repo>
+python3 -m skills_loader install https://github.com/<author>/<skill-or-motion-repo>
 ```
 
-Then tell your robot dog **"reload skills"** (`puppy_reload`) — zero restart required!
+Then tell your robot dog **"reload skills"** (`puppy_reload`) — **zero restart required!**
 
-## 🛠️ Publish Your Own Skill in 3 Steps
+---
 
-1. **Create a new GitHub repo** and copy the 3 starter files from [`template/`](template/):
-   - `skill.json` (manifest & permissions: `voice`, `motion`, `audio`, `memory`, `network`)
-   - `SKILL.md` (instructions for the AI brain)
-   - `plugin.py` (exports `TOOLS` list and `handle(name, arguments)` function)
+## 🧠 Train & Publish Your Own Sim-to-Real Motion Policy Pack
+
+Anyone can train a new 8-DOF trick in MuJoCo and share a tiny `< 100 KB` `policy.json` — other makers run it on **Raspberry Pi 5 CPU with zero GPU and zero PyTorch**!
+
+### Hardware Requirements
+| Scenario | Minimum Hardware | Recommended Hardware | Typical Time |
+|---|---|---|---|
+| **Run Motion Pack on Robot** | Raspberry Pi 5 (CPU only, no GPU) | Raspberry Pi 5 | Real-time 25–50 Hz (`< 1 ms/step`) |
+| **Train Locally + 3D Viewer** | Any 4-core Mac / Win / Linux, 8 GB RAM | Apple Silicon (M1–M4, 16 GB+) or RTX 3060+ | **16s – 3 min** (45k steps on Apple M3 Pro = `16.2s`) |
+| **Zero-Setup Cloud Training** | Google Colab Free Tier | Colab Pro | 1–3 min (renders preview GIF/MP4) |
+
+- **3D Interactive Tuning on Mac**:
+  ```bash
+  mjpython -m mujoco.viewer --mjcf=sim2real/models/puppypi.xml
+  ```
+- **One-Click Google Colab Trainer**: Open [`sim2real/OpenPawPi_Train_Motion.ipynb`](https://github.com/kevin8864/openpawpi/blob/main/sim2real/OpenPawPi_Train_Motion.ipynb) in Google Colab and click **Run all**.
+
+---
+
+## 🛠️ Publish to This Registry in 3 Steps
+
+1. **Create a new GitHub repo** using [`template/`](template/) (for skills) or [`packs/rl_stable_trot/`](packs/rl_stable_trot/) (for RL motion packs):
+   - Required: `skill.json` (manifest + minimal permissions), `SKILL.md`, `plugin.py`
+   - For Motion Packs: also include `policy.json`, `preview.gif`, and `training_card.md`
 2. **Test locally** inside OpenPawPi:
    ```bash
-   python3 -m skills_loader install /path/to/your-skill-repo
+   python3 -m skills_loader install /path/to/your-repo
    ```
-3. **Open a Pull Request** adding 1 entry to [`registry.json`](registry.json). GitHub Actions automatically validates your manifest and permissions!
-
-## 📦 Featured Official Skills
-
-| Skill ID | Description | Permissions |
-|---|---|---|
-| `geoguessr_area_code` | All 346 active US area codes with Easy/Medium/Hard tiers & streaks | `voice`, `motion`, `memory` |
-| `weather_lookup` | Free live global weather & daily forecast via Open-Meteo | `voice`, `network` |
+3. **Open a Pull Request** adding 1 entry to [`registry.json`](registry.json) — GitHub Actions automatically validates schema, SemVer, unique IDs, and permissions.
 
 ## 📄 License
 
