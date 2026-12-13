@@ -13,12 +13,15 @@
 | `geoguessr_area_code` | 技能 | 全美 346 个区号猜谜（简单/中等/困难三档 + 连胜太空步） | `voice`, `motion`, `memory` |
 | `weather_lookup` | 技能 | 免费 Open-Meteo 全球实时天气与今日预报（零 Key） | `voice`, `network` |
 | [`rl_stable_trot`](packs/rl_stable_trot/) | **RL 动作包** | PPO 训练的 8 舵机稳态动态小跑（75 KB 纯 NumPy 推理 + 硬件安全限幅） | `motion` |
+| [`rl_dash_jump`](packs/rl_dash_jump/) | **RL 动作包** | 高速向前冲刺跳跃（6.4 秒冲 1.60 米，M3 Pro 32.9 秒训成） | `motion` |
+| [`rl_push_recovery`](packs/rl_push_recovery/) | **RL 动作包** | 域随机化抗推自平衡（承受随机外力推搡 160/160 步稳立不倒） | `motion` |
 
-### 🎬 官方 RL 动作包 #1 仿真预览（`rl_stable_trot`）
+### 🎬 官方 Sim-to-Real RL 动作包仿真预览
 
-![RL Stable Trot MuJoCo 仿真预览](packs/rl_stable_trot/preview.gif)
-
-完整实测基准与舵机安全限幅见 [`packs/rl_stable_trot/training_card.md`](packs/rl_stable_trot/training_card.md)。
+| #1 稳态小跑 (`rl_stable_trot`) | #2 冲刺跳跃 (`rl_dash_jump`) | #3 被推不倒 (`rl_push_recovery`) |
+|---|---|---|
+| ![稳态小跑](packs/rl_stable_trot/preview.gif) | ![冲刺跳跃](packs/rl_dash_jump/preview.gif) | ![被推不倒](packs/rl_push_recovery/preview.gif) |
+| [训练基准卡](packs/rl_stable_trot/training_card.md) | [训练基准卡](packs/rl_dash_jump/training_card.md) | [训练基准卡](packs/rl_push_recovery/training_card.md) |
 
 ---
 

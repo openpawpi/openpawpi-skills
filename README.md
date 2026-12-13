@@ -12,13 +12,16 @@ Official community **Skills** and **Sim-to-Real RL Motion Policy Packs** registr
 |---|---|---|---|
 | `geoguessr_area_code` | Skill | All 346 active US area codes with Easy/Medium/Hard tiers & streaks | `voice`, `motion`, `memory` |
 | `weather_lookup` | Skill | Free live global weather & daily forecast via Open-Meteo (zero key) | `voice`, `network` |
-| [`rl_stable_trot`](packs/rl_stable_trot/) | **Motion Policy** | PPO-trained 8-DOF forward trot (< 75 KB pure-NumPy Pi 5 inference + safety clamps) | `motion` |
+| [`rl_stable_trot`](packs/rl_stable_trot/) | **Motion Policy** | PPO-trained 8-DOF forward trot (75 KB pure-NumPy Pi 5 inference + safety clamps) | `motion` |
+| [`rl_dash_jump`](packs/rl_dash_jump/) | **Motion Policy** | High-speed forward sprint & hop (1.60m in 6.4s, trained in 32.9s on M3 Pro) | `motion` |
+| [`rl_push_recovery`](packs/rl_push_recovery/) | **Motion Policy** | Domain-randomized balance & push-recovery under random external shoves | `motion` |
 
-### 🎬 Official Motion Policy Pack #1 Preview (`rl_stable_trot`)
+### 🎬 Official Sim-to-Real Motion Policy Previews
 
-![RL Stable Trot MuJoCo Preview](packs/rl_stable_trot/preview.gif)
-
-Read the full benchmark and safety limits in [`packs/rl_stable_trot/training_card.md`](packs/rl_stable_trot/training_card.md).
+| #1 Stable Trot (`rl_stable_trot`) | #2 Sprint & Hop (`rl_dash_jump`) | #3 Push-Recovery (`rl_push_recovery`) |
+|---|---|---|
+| ![Stable Trot](packs/rl_stable_trot/preview.gif) | ![Dash Jump](packs/rl_dash_jump/preview.gif) | ![Push Recovery](packs/rl_push_recovery/preview.gif) |
+| [Training Card](packs/rl_stable_trot/training_card.md) | [Training Card](packs/rl_dash_jump/training_card.md) | [Training Card](packs/rl_push_recovery/training_card.md) |
 
 ---
 
