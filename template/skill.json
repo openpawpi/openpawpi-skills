@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "my_custom_skill",
+  "name": "My Custom Puppy Skill",
+  "version": "1.0.0",
+  "description": "A short description of what this skill teaches OpenPawPi to do.",
+  "author": "your-github-handle",
+  "permissions": ["voice"],
+  "tags": ["fun", "custom"],
+  "entrypoints": {
+    "prompt": "SKILL.md",
+    "plugin": "plugin.py"
+  },
+  "min_openpawpi_version": "0.2.0"
+}
