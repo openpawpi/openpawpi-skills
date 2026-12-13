@@ -14,8 +14,17 @@
       "bundled_in_core": true,
       "repo": "https://github.com/kevin8864/openpawpi",
       "path": "workspace/skills/geoguessr_area_code",
-      "permissions": ["voice", "motion", "memory"],
-      "tags": ["game", "geography", "kids", "trivia"]
+      "permissions": [
+        "voice",
+        "motion",
+        "memory"
+      ],
+      "tags": [
+        "game",
+        "geography",
+        "kids",
+        "trivia"
+      ]
     },
     {
       "id": "weather_lookup",
@@ -29,8 +38,15 @@
       "bundled_in_core": true,
       "repo": "https://github.com/kevin8864/openpawpi",
       "path": "workspace/skills/weather_lookup",
-      "permissions": ["voice", "network"],
-      "tags": ["weather", "utility", "daily"]
+      "permissions": [
+        "voice",
+        "network"
+      ],
+      "tags": [
+        "weather",
+        "utility",
+        "daily"
+      ]
     },
     {
       "id": "rl_stable_trot",
@@ -45,8 +61,39 @@
       "bundled_in_core": false,
       "repo": "https://github.com/kevin8864/openpawpi-skills",
       "path": "packs/rl_stable_trot",
-      "permissions": ["motion"],
-      "tags": ["sim2real", "rl", "motion_policy", "locomotion"]
+      "permissions": [
+        "motion"
+      ],
+      "tags": [
+        "sim2real",
+        "rl",
+        "motion_policy",
+        "locomotion"
+      ]
+    },
+    {
+      "id": "rl_dash_jump",
+      "type": "motion_policy",
+      "robot_model": "puppypi_8dof",
+      "name": "RL Dash & Jump (Sim-to-Real Motion Pack #2)",
+      "version": "1.0.0",
+      "description": "High-speed forward sprint & bounding hop RL policy (1.60m in 6.4s, trained in 32.9s on Apple M3 Pro).",
+      "author": "OpenPawPi Community",
+      "official": true,
+      "featured": true,
+      "bundled_in_core": false,
+      "repo": "https://github.com/kevin8864/openpawpi-skills",
+      "path": "packs/rl_dash_jump",
+      "permissions": [
+        "motion"
+      ],
+      "tags": [
+        "sim2real",
+        "rl",
+        "motion_policy",
+        "sprint",
+        "jump"
+      ]
     }
   ]
 }

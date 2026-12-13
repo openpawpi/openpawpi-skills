@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "rl_dash_jump",
+  "name": "RL Dash & Jump (Sim-to-Real Motion Pack #2)",
+  "version": "1.0.0",
+  "description": "High-speed forward sprint & bounding hop RL policy for 8-DOF PuppyPi (1.60m in 6.4s, trained in 32.9s on Apple M3 Pro).",
+  "author": "OpenPawPi Community",
+  "permissions": ["motion"],
+  "tags": ["sim2real", "rl", "motion_policy", "sprint", "jump"],
+  "entrypoints": {
+    "prompt": "SKILL.md",
+    "plugin": "plugin.py"
+  },
+  "min_openpawpi_version": "0.2.0"
+}
