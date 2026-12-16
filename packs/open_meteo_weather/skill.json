@@ -1,0 +1,12 @@
+{
+  "id": "open_meteo_weather",
+  "type": "skill",
+  "name": "Open-Meteo Live Weather",
+  "version": "1.0.0",
+  "description": "Fetches real-time weather and daily high/low temperatures for any city using Open-Meteo (free, zero API key). Can be called by local Ollama models when internet is available.",
+  "author": "OpenPawPi Community",
+  "permissions": [
+    "voice",
+    "network"
+  ]
+}

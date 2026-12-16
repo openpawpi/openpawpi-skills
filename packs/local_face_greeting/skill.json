@@ -1,0 +1,12 @@
+{
+  "id": "local_face_greeting",
+  "type": "skill",
+  "name": "Local Face Recognition Greeting",
+  "version": "1.0.0",
+  "description": "Recognizes enrolled faces locally on Raspberry Pi 5 (OpenCV YuNet + SFace) and greets people by name with zero cloud upload.",
+  "author": "OpenPawPi Community",
+  "permissions": [
+    "voice",
+    "memory"
+  ]
+}

@@ -1,8 +1,8 @@
 # 🧩 OpenPawPi 社区技能与 RL 动作包索引仓
 
-**[OpenPawPi](https://github.com/kevin8864/openpawpi)** 官方社区 **技能（Skills）** 与 **Sim-to-Real 强化学习动作包（Motion Policy Packs）** 应用商店索引仓。
+**[OpenPawPi](https://github.com/openpawpi/openpawpi)** 官方社区 **技能（Skills）** 与 **Sim-to-Real 强化学习动作包（Motion Policy Packs）** 应用商店索引仓。
 
-[English](README.md) | [OpenPawPi 核心仓](https://github.com/kevin8864/openpawpi) | [6 国语言互动文档](https://kevin8864.github.io/openpawpi/)
+[English](README.md) | [OpenPawPi 核心仓](https://github.com/openpawpi/openpawpi) | [6 国语言互动文档](https://openpawpi.com)
 
 ---
 
@@ -10,6 +10,8 @@
 
 | ID | 类型 | 功能说明 | 权限 |
 |---|---|---|---|
+| [`local_face_greeting`](packs/local_face_greeting/) | **技能包** | 树莓派 5 本地人脸记忆打招呼（OpenCV YuNet + SFace，照片不上传云端） | `voice`, `memory` |
+| [`open_meteo_weather`](packs/open_meteo_weather/) | **技能包** | Open-Meteo 全球实时天气查询（免 API Key，本地 Ollama / 云端均可调用） | `voice`, `network` |
 | `geoguessr_area_code` | 技能 | 全美 346 个区号猜谜（简单/中等/困难三档 + 连胜太空步） | `voice`, `motion`, `memory` |
 | `weather_lookup` | 技能 | 免费 Open-Meteo 全球实时天气与今日预报（零 Key） | `voice`, `network` |
 | [`rl_stable_trot`](packs/rl_stable_trot/) | **RL 动作包** | PPO 训练的 8 舵机稳态动态小跑（75 KB 纯 NumPy 推理 + 硬件安全限幅） | `motion` |
@@ -50,7 +52,7 @@ python3 -m skills_loader install https://github.com/<作者>/<技能或动作仓
   ```bash
   mjpython -m mujoco.viewer --mjcf=sim2real/models/puppypi.xml
   ```
-- **Google Colab 一键云端训练**：打开 [`sim2real/OpenPawPi_Train_Motion.ipynb`](https://github.com/kevin8864/openpawpi/blob/main/sim2real/OpenPawPi_Train_Motion.ipynb) 点击 **Run all** 即可。
+- **Google Colab 一键云端训练**：打开 [`sim2real/OpenPawPi_Train_Motion.ipynb`](https://github.com/openpawpi/openpawpi/blob/main/sim2real/OpenPawPi_Train_Motion.ipynb) 点击 **Run all** 即可。
 
 ---
 

@@ -1,7 +1,53 @@
 {
   "schema_version": 1,
-  "registry_url": "https://github.com/kevin8864/openpawpi-skills",
+  "registry_url": "https://github.com/openpawpi/openpawpi-skills",
   "skills": [
+    {
+      "id": "local_face_greeting",
+      "type": "skill",
+      "name": "Local Face Recognition Greeting",
+      "version": "1.0.0",
+      "description": "Recognizes enrolled faces locally on Raspberry Pi 5 (OpenCV YuNet + SFace) and greets people by name with zero cloud upload.",
+      "author": "OpenPawPi Community",
+      "official": true,
+      "featured": true,
+      "bundled_in_core": false,
+      "repo": "https://github.com/openpawpi/openpawpi-skills",
+      "path": "packs/local_face_greeting",
+      "permissions": [
+        "voice",
+        "memory"
+      ],
+      "tags": [
+        "vision",
+        "face_id",
+        "local",
+        "privacy"
+      ]
+    },
+    {
+      "id": "open_meteo_weather",
+      "type": "skill",
+      "name": "Open-Meteo Live Weather",
+      "version": "1.0.0",
+      "description": "Live weather & daily high/low forecast for any city worldwide via Open-Meteo (zero API key required).",
+      "author": "OpenPawPi Community",
+      "official": true,
+      "featured": true,
+      "bundled_in_core": false,
+      "repo": "https://github.com/openpawpi/openpawpi-skills",
+      "path": "packs/open_meteo_weather",
+      "permissions": [
+        "voice",
+        "network"
+      ],
+      "tags": [
+        "weather",
+        "utility",
+        "daily",
+        "open_meteo"
+      ]
+    },
     {
       "id": "geoguessr_area_code",
       "type": "skill",
@@ -12,7 +58,7 @@
       "official": true,
       "featured": true,
       "bundled_in_core": true,
-      "repo": "https://github.com/kevin8864/openpawpi",
+      "repo": "https://github.com/openpawpi/openpawpi",
       "path": "workspace/skills/geoguessr_area_code",
       "permissions": [
         "voice",
@@ -36,7 +82,7 @@
       "official": true,
       "featured": true,
       "bundled_in_core": true,
-      "repo": "https://github.com/kevin8864/openpawpi",
+      "repo": "https://github.com/openpawpi/openpawpi",
       "path": "workspace/skills/weather_lookup",
       "permissions": [
         "voice",
@@ -59,7 +105,7 @@
       "official": true,
       "featured": true,
       "bundled_in_core": false,
-      "repo": "https://github.com/kevin8864/openpawpi-skills",
+      "repo": "https://github.com/openpawpi/openpawpi-skills",
       "path": "packs/rl_stable_trot",
       "permissions": [
         "motion"
@@ -82,7 +128,7 @@
       "official": true,
       "featured": true,
       "bundled_in_core": false,
-      "repo": "https://github.com/kevin8864/openpawpi-skills",
+      "repo": "https://github.com/openpawpi/openpawpi-skills",
       "path": "packs/rl_dash_jump",
       "permissions": [
         "motion"
@@ -106,7 +152,7 @@
       "official": true,
       "featured": true,
       "bundled_in_core": false,
-      "repo": "https://github.com/kevin8864/openpawpi-skills",
+      "repo": "https://github.com/openpawpi/openpawpi-skills",
       "path": "packs/rl_push_recovery",
       "permissions": [
         "motion"
