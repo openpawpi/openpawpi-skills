@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "tail_wag_show",
+  "name": "Tail Wag Show",
+  "version": "1.0.0",
+  "description": "Teach OpenPawPi to show off its tail wagging skills.",
+  "author": "andywanglab",
+  "permissions": ["voice"],
+  "tags": ["fun", "tail", "3d printing"],
+  "entrypoints": {
+    "prompt": "SKILL.md",
+    "plugin": "plugin.py"
+  },
+  "min_openpawpi_version": "0.2.0"
+}
