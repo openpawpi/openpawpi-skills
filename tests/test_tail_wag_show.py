@@ -100,8 +100,8 @@ class TestTailWagShowSkill(unittest.TestCase):
 
         for style, expected_profile, expected_cycles in (
             ("normal", "normal", 3),
-            ("  excited  ", "excited", 5),
-            ("helicopter", "helicopter", 6),
+            ("  excited  ", "excited", 4),
+            ("helicopter", "helicopter", 4),
             ("gentle", "gentle", 2),
             ("custom_fun", "normal", 3),
         ):
@@ -117,7 +117,8 @@ class TestTailWagShowSkill(unittest.TestCase):
             # Pre-settle + one pause per pose (>= run_time/1000) + post-home settle
             self.assertEqual(len(sleeps), expected_cycles * 2 + 2)
             for idx, pose in enumerate(fb.poses):
-                self.assertLessEqual(abs(pose["roll"]), 0.28)
+                self.assertLessEqual(abs(pose["roll"]), 0.12)
+                self.assertGreaterEqual(pose["run_time"], 380)
                 self.assertEqual(pose["yaw"], 0.0)
                 self.assertGreaterEqual(sleeps[idx + 1], pose["run_time"] / 1000.0)
                 if idx % 2 == 0:

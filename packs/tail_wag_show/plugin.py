@@ -10,14 +10,14 @@ _PRE_WAG_SETTLE_S = 0.45
 _POST_HOME_SETTLE_S = 0.35
 _WAG_LOCK = threading.Lock()
 
-# Safe PuppyPi pose profiles (bounded well inside RosbridgeRobotBackend limits:
-# |roll| <= 0.28 rad, |pitch| <= 0.38 rad, height in [-13, -5], run_time in [250, 2000]).
+# Gentle, tip-proof PuppyPi pose profiles (low roll <= 0.11 rad / ~6.3 deg, lower CG height
+# around -8.5 to -9.0 cm, and smooth >= 380 ms transitions to prevent lateral tipping).
 # Each pause is >= run_time / 1000 so every pose finishes before the next command or go_home().
 WAG_PROFILES: Dict[str, Dict[str, Any]] = {
-    "normal": {"roll": 0.14, "pitch": 0.04, "height": -10.0, "cycles": 3, "run_time": 280, "pause": 0.32},
-    "excited": {"roll": 0.22, "pitch": 0.08, "height": -10.2, "cycles": 5, "run_time": 250, "pause": 0.28},
-    "helicopter": {"roll": 0.24, "pitch": 0.12, "height": -9.5, "cycles": 6, "run_time": 250, "pause": 0.28},
-    "gentle": {"roll": 0.09, "pitch": -0.02, "height": -10.0, "cycles": 2, "run_time": 340, "pause": 0.38},
+    "normal": {"roll": 0.07, "pitch": 0.0, "height": -9.0, "cycles": 3, "run_time": 420, "pause": 0.45},
+    "excited": {"roll": 0.10, "pitch": 0.02, "height": -8.8, "cycles": 4, "run_time": 380, "pause": 0.42},
+    "helicopter": {"roll": 0.11, "pitch": 0.04, "height": -8.5, "cycles": 4, "run_time": 380, "pause": 0.42},
+    "gentle": {"roll": 0.05, "pitch": 0.0, "height": -9.0, "cycles": 2, "run_time": 480, "pause": 0.52},
 }
 
 TOOLS = [
@@ -113,7 +113,7 @@ def _perform_tail_wag(
                     pitch=profile["pitch"],
                     yaw=0.0,
                     height=profile["height"],
-                    x_shift=0.5,
+                    x_shift=0.8,
                     run_time=profile["run_time"],
                 )
                 if isinstance(res, dict) and not res.get("success", True):
