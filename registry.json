@@ -169,14 +169,18 @@
       "id": "tail_wag_show",
       "type": "skill",
       "name": "Tail Wag Show",
-      "version": "1.0.0",
-      "description": "Teach OpenPawPi to show off its tail wagging skills.",
+      "version": "1.1.0",
+      "description": "Teach OpenPawPi to show off its tail wagging skills with real hip-wiggle body motion.",
       "author": "andywanglab",
       "official": true,
       "featured": false,
       "bundled_in_core": false,
       "repo": "https://github.com/openpawpi/openpawpi-skills",
-      "path": "packs/tail_wag_show"
+      "path": "packs/tail_wag_show",
+      "permissions": [
+        "voice",
+        "motion"
+      ]
     }
   ]
 }

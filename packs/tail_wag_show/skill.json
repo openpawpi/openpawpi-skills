@@ -2,10 +2,10 @@
   "schema_version": 1,
   "id": "tail_wag_show",
   "name": "Tail Wag Show",
-  "version": "1.0.0",
-  "description": "Teach OpenPawPi to show off its tail wagging skills.",
+  "version": "1.1.0",
+  "description": "Teach OpenPawPi to show off its tail wagging skills with real hip-wiggle body motion.",
   "author": "andywanglab",
-  "permissions": ["voice"],
+  "permissions": ["voice", "motion"],
   "tags": ["fun", "tail", "3d printing"],
   "entrypoints": {
     "prompt": "SKILL.md",
