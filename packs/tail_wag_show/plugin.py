@@ -8,16 +8,18 @@ from typing import Any, Callable, Dict, Optional
 MAX_STYLE_LEN = 40
 _PRE_WAG_SETTLE_S = 0.45
 _POST_HOME_SETTLE_S = 0.35
+_RAMP_SCALE = 0.6
 _WAG_LOCK = threading.Lock()
 
-# Safe PuppyPi pose profiles (bounded well inside RosbridgeRobotBackend limits:
-# |roll| <= 0.28 rad, |pitch| <= 0.38 rad, height in [-13, -5], run_time in [250, 2000]).
-# Each pause is >= run_time / 1000 so every pose finishes before the next command or go_home().
+# Balanced, tip-proof PuppyPi pose profiles (roll <= 0.20 rad / ~11.5 deg for helicopter,
+# low CG height -8.2 to -9.0 cm, x_shift=0.8, and >= 275 ms transitions with 60%
+# ramp-in/ramp-out easing on the first and last steps to prevent inertia spikes).
+# Each pause is >= run_time / 1000 + 0.035s so every pose finishes before the next command or go_home().
 WAG_PROFILES: Dict[str, Dict[str, Any]] = {
-    "normal": {"roll": 0.14, "pitch": 0.04, "height": -10.0, "cycles": 3, "run_time": 280, "pause": 0.32},
-    "excited": {"roll": 0.22, "pitch": 0.08, "height": -10.2, "cycles": 5, "run_time": 250, "pause": 0.28},
-    "helicopter": {"roll": 0.24, "pitch": 0.12, "height": -9.5, "cycles": 6, "run_time": 250, "pause": 0.28},
-    "gentle": {"roll": 0.09, "pitch": -0.02, "height": -10.0, "cycles": 2, "run_time": 340, "pause": 0.38},
+    "normal": {"roll": 0.11, "pitch": 0.02, "height": -9.0, "cycles": 3, "run_time": 350, "pause": 0.39},
+    "excited": {"roll": 0.14, "pitch": 0.04, "height": -8.8, "cycles": 4, "run_time": 320, "pause": 0.36},
+    "helicopter": {"roll": 0.20, "pitch": 0.08, "height": -8.2, "cycles": 6, "run_time": 275, "pause": 0.31},
+    "gentle": {"roll": 0.07, "pitch": 0.0, "height": -9.0, "cycles": 2, "run_time": 420, "pause": 0.46},
 }
 
 TOOLS = [
@@ -105,27 +107,33 @@ def _perform_tail_wag(
             return result
         sleep_fn(_PRE_WAG_SETTLE_S)
 
-        for _ in range(profile["cycles"]):
-            for sign in (1.0, -1.0):
-                needs_recenter = True
-                res = backend.set_pose(
-                    roll=sign * profile["roll"],
-                    pitch=profile["pitch"],
-                    yaw=0.0,
-                    height=profile["height"],
-                    x_shift=0.5,
-                    run_time=profile["run_time"],
-                )
-                if isinstance(res, dict) and not res.get("success", True):
-                    result = {
-                        "executed": False,
-                        "profile": profile_key,
-                        "steps_sent": steps_sent,
-                        "reason": "set_pose_failed",
-                    }
-                    return result
-                steps_sent += 1
-                sleep_fn(profile["pause"])
+        total_steps = profile["cycles"] * 2
+        for step_idx in range(total_steps):
+            sign = 1.0 if step_idx % 2 == 0 else -1.0
+            scale = (
+                _RAMP_SCALE
+                if total_steps >= 4 and step_idx in (0, total_steps - 1)
+                else 1.0
+            )
+            needs_recenter = True
+            res = backend.set_pose(
+                roll=round(sign * profile["roll"] * scale, 4),
+                pitch=round(profile["pitch"] * scale, 4),
+                yaw=0.0,
+                height=profile["height"],
+                x_shift=0.8,
+                run_time=profile["run_time"],
+            )
+            if isinstance(res, dict) and not res.get("success", True):
+                result = {
+                    "executed": False,
+                    "profile": profile_key,
+                    "steps_sent": steps_sent,
+                    "reason": "set_pose_failed",
+                }
+                return result
+            steps_sent += 1
+            sleep_fn(profile["pause"])
         result = {
             "executed": True,
             "profile": profile_key,

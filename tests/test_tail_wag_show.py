@@ -100,7 +100,7 @@ class TestTailWagShowSkill(unittest.TestCase):
 
         for style, expected_profile, expected_cycles in (
             ("normal", "normal", 3),
-            ("  excited  ", "excited", 5),
+            ("  excited  ", "excited", 4),
             ("helicopter", "helicopter", 6),
             ("gentle", "gentle", 2),
             ("custom_fun", "normal", 3),
@@ -117,13 +117,20 @@ class TestTailWagShowSkill(unittest.TestCase):
             # Pre-settle + one pause per pose (>= run_time/1000) + post-home settle
             self.assertEqual(len(sleeps), expected_cycles * 2 + 2)
             for idx, pose in enumerate(fb.poses):
-                self.assertLessEqual(abs(pose["roll"]), 0.28)
+                self.assertLessEqual(abs(pose["roll"]), 0.20)
+                self.assertGreaterEqual(pose["run_time"], 275)
+                self.assertGreaterEqual(pose["height"], -9.2)
+                self.assertLessEqual(pose["height"], -8.0)
+                self.assertEqual(pose["x_shift"], 0.8)
                 self.assertEqual(pose["yaw"], 0.0)
                 self.assertGreaterEqual(sleeps[idx + 1], pose["run_time"] / 1000.0)
                 if idx % 2 == 0:
                     self.assertGreater(pose["roll"], 0)
                 else:
                     self.assertLess(pose["roll"], 0)
+            # Smooth ramp-in on first step and ramp-out on last step
+            self.assertLess(abs(fb.poses[0]["roll"]), abs(fb.poses[1]["roll"]))
+            self.assertLess(abs(fb.poses[-1]["roll"]), abs(fb.poses[-2]["roll"]))
 
         # set_pose returning {"success": False} must be treated as failure and still go_home()
         fb_false = _FakeBackend(return_false_on_step=1)
