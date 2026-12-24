@@ -11,14 +11,14 @@ _POST_HOME_SETTLE_S = 0.35
 _RAMP_SCALE = 0.6
 _WAG_LOCK = threading.Lock()
 
-# Balanced, tip-proof PuppyPi pose profiles (expressive roll <= 0.16 rad / ~9.2 deg,
-# low CG height -8.5 to -9.0 cm, x_shift=0.8, and >= 310 ms transitions with 60%
+# Balanced, tip-proof PuppyPi pose profiles (roll <= 0.20 rad / ~11.5 deg for helicopter,
+# low CG height -8.2 to -9.0 cm, x_shift=0.8, and >= 275 ms transitions with 60%
 # ramp-in/ramp-out easing on the first and last steps to prevent inertia spikes).
-# Each pause is >= run_time / 1000 + 0.04s so every pose finishes before the next command or go_home().
+# Each pause is >= run_time / 1000 + 0.035s so every pose finishes before the next command or go_home().
 WAG_PROFILES: Dict[str, Dict[str, Any]] = {
     "normal": {"roll": 0.11, "pitch": 0.02, "height": -9.0, "cycles": 3, "run_time": 350, "pause": 0.39},
     "excited": {"roll": 0.14, "pitch": 0.04, "height": -8.8, "cycles": 4, "run_time": 320, "pause": 0.36},
-    "helicopter": {"roll": 0.16, "pitch": 0.06, "height": -8.5, "cycles": 5, "run_time": 310, "pause": 0.35},
+    "helicopter": {"roll": 0.20, "pitch": 0.08, "height": -8.2, "cycles": 6, "run_time": 275, "pause": 0.31},
     "gentle": {"roll": 0.07, "pitch": 0.0, "height": -9.0, "cycles": 2, "run_time": 420, "pause": 0.46},
 }
 
